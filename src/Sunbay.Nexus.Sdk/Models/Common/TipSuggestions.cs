@@ -10,7 +10,7 @@ namespace Sunbay.Nexus.Sdk.Models.Common
     public class TipSuggestions
     {
         private List<string>? _names;
-        private List<double>? _values;
+        private List<long>? _values;
 
         /// <summary>
         /// Optional display names for the tip option.
@@ -38,7 +38,7 @@ namespace Sunbay.Nexus.Sdk.Models.Common
         /// Up to 3 values are supported.
         /// </summary>
         [JsonPropertyName("values")]
-        public List<double>? Values
+        public List<long>? Values
         {
             get => _values;
             set
@@ -57,7 +57,7 @@ namespace Sunbay.Nexus.Sdk.Models.Common
             }
         }
 
-        private static void ValidateMatching(List<string>? names, List<double>? values, string parameterName)
+        private static void ValidateMatching(List<string>? names, List<long>? values, string parameterName)
         {
             if (names != null && names.Count > 0 && values != null && names.Count != values.Count)
             {

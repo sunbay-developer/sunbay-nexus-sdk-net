@@ -14,13 +14,13 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Application ID
         /// </summary>
         [JsonPropertyName("appId")]
-        public string? AppId { get; set; }
+        public string AppId { get; set; } = string.Empty;
 
         /// <summary>
         /// Merchant ID
         /// </summary>
         [JsonPropertyName("merchantId")]
-        public string? MerchantId { get; set; }
+        public string MerchantId { get; set; } = string.Empty;
 
         /// <summary>
         /// Transaction request ID for this refund transaction.
@@ -28,7 +28,7 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Only letters, numbers, underscores and hyphens are supported, max length 64.
         /// </summary>
         [JsonPropertyName("transactionRequestId")]
-        public string? TransactionRequestId { get; set; }
+        public string TransactionRequestId { get; set; } = string.Empty;
 
         /// <summary>
         /// Original transaction ID to refund (SUNBAY transaction ID from the payment response).
@@ -51,13 +51,13 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// If totalAmount is provided, system will validate it equals orderAmount + taxAmount + surchargeAmount + tipAmount.
         /// </summary>
         [JsonPropertyName("amount")]
-        public OnlineRefundAmount? Amount { get; set; }
+        public OnlineRefundAmount Amount { get; set; } = new OnlineRefundAmount();
 
         /// <summary>
         /// Refund description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get; set; }
+        public string Description { get; set; } = string.Empty;
 
         /// <summary>
         /// Additional data, returned as-is, can be used to record refund reason or other custom information

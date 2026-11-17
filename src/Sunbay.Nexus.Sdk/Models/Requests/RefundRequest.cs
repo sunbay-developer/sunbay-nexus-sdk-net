@@ -61,16 +61,17 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Card network type for card acceptance. Only effective when paymentMethod.category is CARD; when not specified, system auto-detects.
         /// </summary>
         [JsonPropertyName("cardNetworkType")]
-        public CardNetworkType? CardNetworkType { get; set; }
+        public string? CardNetworkType { get; set; }
         
         /// <summary>
         /// Refund reason description. Should be a real description representing the refund reason
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get; set; }
+        public string Description { get; set; } = string.Empty;
         
         /// <summary>
-        /// Terminal serial number. SUNBAY provided financial POS device serial number for reading bank cards and processing PIN security operations
+        /// Terminal serial number. SUNBAY provided financial POS device serial number for reading bank cards and processing PIN security operations.
+        /// Only required when pushToTerminal = true; not needed when pushToTerminal = false.
         /// </summary>
         [JsonPropertyName("terminalSn")]
         public string? TerminalSn { get; set; }
@@ -107,7 +108,7 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
 
         /// <summary>
         /// Deprecated. Signature entry location for refund without reference only.
-        /// Optional values: ON_SCREEN (terminal screen signature), ON_RECEIPT (receipt signature), NONE (no signature).
+        /// Optional values: ON_SCREEN (terminal screen signature), ON_RECEIPT (receipt signature).
         /// Effective only when both originalTransactionId and originalTransactionRequestId are not provided.
         /// </summary>
         [JsonPropertyName("signatureEntryLocation")]
@@ -124,6 +125,6 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Whether to push the transaction to the terminal. Default: true.
         /// </summary>
         [JsonPropertyName("pushToTerminal")]
-        public bool PushToTerminal { get; set; } = true;
+        public bool? PushToTerminal { get; set; }
     }
 }

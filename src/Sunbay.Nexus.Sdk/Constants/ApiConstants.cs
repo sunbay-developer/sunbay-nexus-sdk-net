@@ -28,6 +28,12 @@ namespace Sunbay.Nexus.Sdk.Constants
         public const string PathMerchantQuery = CommonPrefix + "/merchant/query";
         public const string PathMerchantTerminalsQuery = CommonPrefix + "/merchant/terminals/query";
 
+        /// <summary>Merchant terminals query v2 (token-based pagination, up to 200 per page)</summary>
+        public const string PathMerchantTerminalsQueryV2 = "/v2/merchant/terminal/query";
+
+        /// <summary>Transaction list query</summary>
+        public const string PathTransactionList = CommonPrefix + "/transaction/list";
+
         /// <summary>Online Hosted Payment Page: create checkout session</summary>
         public const string PathCheckoutCreateSession = CommonPrefix + "/checkout/create-session";
 

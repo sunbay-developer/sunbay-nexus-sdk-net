@@ -7,11 +7,8 @@ namespace Sunbay.Nexus.Sdk.Models.Common
     /// </summary>
     public class CheckoutAddress
     {
-        [JsonPropertyName("line1")]
-        public string? Line1 { get; set; }
-
-        [JsonPropertyName("line2")]
-        public string? Line2 { get; set; }
+        [JsonPropertyName("address")]
+        public string? Address { get; set; }
 
         [JsonPropertyName("city")]
         public string? City { get; set; }

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 
 namespace Sunbay.Nexus.Sdk.Models.Requests
@@ -20,8 +21,9 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         public string MerchantId { get; set; } = string.Empty;
         
         /// <summary>
-        /// Terminal serial number
+        /// Deprecated. Terminal serial number. This field is no longer required and will be ignored by the server.
         /// </summary>
+        [Obsolete("terminalSn is deprecated for TipAdjust and no longer needs to be provided.")]
         [JsonPropertyName("terminalSn")]
         public string? TerminalSn { get; set; }
         

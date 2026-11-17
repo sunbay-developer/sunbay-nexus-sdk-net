@@ -24,7 +24,7 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Channel code. Optional, used to specify a particular channel for batch close.
         /// </summary>
         [JsonPropertyName("channelCode")]
-        public string? ChannelCode { get; set; }
+        public string ChannelCode { get; set; } = string.Empty;
 
         /// <summary>
         /// Batch close request unique identifier. Unique ID to identify this batch close request, used as API idempotency control field, can be used later to query batch close results
@@ -36,7 +36,7 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Terminal serial number. SUNBAY provided financial POS device serial number for reading bank cards and processing PIN security operations
         /// </summary>
         [JsonPropertyName("terminalSn")]
-        public string? TerminalSn { get; set; }
+        public string TerminalSn { get; set; } = string.Empty;
         
         /// <summary>
         /// Batch close description

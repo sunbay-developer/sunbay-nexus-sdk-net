@@ -11,12 +11,6 @@ namespace Sunbay.Nexus.Sdk.Enums
         /// Google Pay
         /// </summary>
         [EnumMember(Value = "GOOGLE_PAY")]
-        GooglePay,
-
-        /// <summary>
-        /// Apple Pay
-        /// </summary>
-        [EnumMember(Value = "APPLE_PAY")]
-        ApplePay
+        GooglePay
     }
 }

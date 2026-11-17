@@ -30,6 +30,12 @@ namespace Sunbay.Nexus.Sdk.Enums
         /// Print both merchant and customer copies
         /// </summary>
         [EnumMember(Value = "BOTH")]
-        Both
+        Both,
+
+        /// <summary>
+        /// Let the terminal decide automatically
+        /// </summary>
+        [EnumMember(Value = "AUTO")]
+        Auto
     }
 }

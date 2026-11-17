@@ -23,7 +23,7 @@ namespace Sunbay.Nexus.Sdk.Models.Common
         /// Order amount in smallest currency unit
         /// </summary>
         [JsonPropertyName("orderAmount")]
-        public int? OrderAmount { get; set; }
+        public int OrderAmount { get; set; }
 
         /// <summary>
         /// Tax amount in smallest currency unit

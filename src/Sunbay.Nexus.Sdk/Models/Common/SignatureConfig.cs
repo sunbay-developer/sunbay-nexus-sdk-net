@@ -12,7 +12,7 @@ namespace Sunbay.Nexus.Sdk.Models.Common
         /// When true, entryLocation and threshold are ignored.
         /// </summary>
         [JsonPropertyName("useHostConfig")]
-        public bool UseHostConfig { get; set; } = true;
+        public bool? UseHostConfig { get; set; } = true;
 
         /// <summary>
         /// Signature entry location when useHostConfig is false.

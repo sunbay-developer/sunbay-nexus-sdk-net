@@ -55,13 +55,13 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Whether to collect billing address on checkout. Default: false.
         /// </summary>
         [JsonPropertyName("collectBillingAddress")]
-        public bool CollectBillingAddress { get; set; }
+        public bool? CollectBillingAddress { get; set; }
 
         /// <summary>
         /// Whether to collect shipping address on checkout. Default: false.
         /// </summary>
         [JsonPropertyName("collectShippingAddress")]
-        public bool CollectShippingAddress { get; set; }
+        public bool? CollectShippingAddress { get; set; }
 
         /// <summary>
         /// Merchant return URL after payment completes or is cancelled

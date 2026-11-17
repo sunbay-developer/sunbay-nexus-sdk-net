@@ -42,10 +42,11 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Void reason description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get; set; }
+        public string Description { get; set; } = string.Empty;
         
         /// <summary>
-        /// Terminal serial number. SUNBAY provided financial POS device serial number for reading bank cards and processing PIN security operations
+        /// Terminal serial number. SUNBAY provided financial POS device serial number for reading bank cards and processing PIN security operations.
+        /// Only required when pushToTerminal = true; not needed when pushToTerminal = false.
         /// </summary>
         [JsonPropertyName("terminalSn")]
         public string? TerminalSn { get; set; }
@@ -78,7 +79,7 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Whether to push the transaction to the terminal. Default: true.
         /// </summary>
         [JsonPropertyName("pushToTerminal")]
-        public bool PushToTerminal { get; set; } = true;
+        public bool? PushToTerminal { get; set; }
     }
 }
 

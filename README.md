@@ -20,12 +20,12 @@ Install-Package Sunbay.Nexus.Sdk
 
 ### .NET CLI
 ```bash
-dotnet add package Sunbay.Nexus.Sdk --version 1.0.16
+dotnet add package Sunbay.Nexus.Sdk --version 1.1.1
 ```
 
 ### PackageReference
 ```xml
-<PackageReference Include="Sunbay.Nexus.Sdk" Version="1.0.16" />
+<PackageReference Include="Sunbay.Nexus.Sdk" Version="1.1.1" />
 ```
 
 ## Quick Start

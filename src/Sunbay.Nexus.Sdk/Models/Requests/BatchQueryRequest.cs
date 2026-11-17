@@ -23,6 +23,6 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Terminal serial number. SUNBAY provided financial POS device serial number
         /// </summary>
         [JsonPropertyName("terminalSn")]
-        public string? TerminalSn { get; set; }
+        public string TerminalSn { get; set; } = string.Empty;
     }
 }

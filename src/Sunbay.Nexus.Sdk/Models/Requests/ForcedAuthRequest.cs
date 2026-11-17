@@ -49,19 +49,19 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Card network type for card acceptance. Only effective when paymentMethod.category is CARD; when not specified, system auto-detects.
         /// </summary>
         [JsonPropertyName("cardNetworkType")]
-        public CardNetworkType? CardNetworkType { get; set; }
+        public string? CardNetworkType { get; set; }
         
         /// <summary>
         /// Product description. Should be a real description representing the product information, may be displayed on some payment App billing pages
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get; set; }
+        public string Description { get; set; } = string.Empty;
         
         /// <summary>
         /// Terminal serial number. SUNBAY provided financial POS device serial number for reading bank cards and processing PIN security operations
         /// </summary>
         [JsonPropertyName("terminalSn")]
-        public string? TerminalSn { get; set; }
+        public string TerminalSn { get; set; } = string.Empty;
         
         /// <summary>
         /// Additional data, returned as-is, recommended to use JSON format

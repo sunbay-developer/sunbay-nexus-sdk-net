@@ -42,6 +42,9 @@ namespace Sunbay.Nexus.Sdk
         /// <summary>Query a transaction by its identifiers.</summary>
         Task<QueryResponse> QueryAsync(QueryRequest request, CancellationToken cancellationToken = default);
 
+        /// <summary>Query a paginated list of transactions by time range or batch number.</summary>
+        Task<TransactionListQueryResponse> TransactionListQueryAsync(TransactionListQueryRequest request, CancellationToken cancellationToken = default);
+
         /// <summary>Trigger a batch close (settlement).</summary>
         Task<BatchCloseResponse> BatchCloseAsync(BatchCloseRequest request, CancellationToken cancellationToken = default);
 
@@ -55,7 +58,12 @@ namespace Sunbay.Nexus.Sdk
         Task<MerchantQueryResponse> MerchantQueryAsync(MerchantQueryRequest request, CancellationToken cancellationToken = default);
 
         /// <summary>Query terminals bound to a merchant (token-based pagination).</summary>
+        /// <remarks>Deprecated. Use <see cref="MerchantTerminalsQueryV2Async"/> instead.</remarks>
+        [Obsolete("MerchantTerminalsQueryAsync (v1) is deprecated. Use MerchantTerminalsQueryV2Async instead.")]
         Task<MerchantTerminalsQueryResponse> MerchantTerminalsQueryAsync(MerchantTerminalsQueryRequest request, CancellationToken cancellationToken = default);
+
+        /// <summary>Query terminals bound to a merchant using the v2 interface (token-based pagination, up to 200 per page).</summary>
+        Task<MerchantTerminalsQueryV2Response> MerchantTerminalsQueryV2Async(MerchantTerminalsQueryV2Request request, CancellationToken cancellationToken = default);
 
         /// <summary>Create Hosted Payment Page checkout session.</summary>
         Task<CreateCheckoutSessionResponse> CreateCheckoutSessionAsync(CreateCheckoutSessionRequest request, CancellationToken cancellationToken = default);

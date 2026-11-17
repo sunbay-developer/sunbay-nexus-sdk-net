@@ -4,7 +4,7 @@ namespace Sunbay.Nexus.Sdk.Models.Common
 {
     /// <summary>
     /// Post authorization amount information
-    /// Supports: orderAmount, tipAmount, taxAmount, surchargeAmount
+    /// Supports: orderAmount, tipAmount, taxAmount
     /// Does NOT support: cashbackAmount
     /// All amounts are in the smallest currency unit (e.g., cents for USD, fen for CNY)
     /// </summary>
@@ -27,12 +27,6 @@ namespace Sunbay.Nexus.Sdk.Models.Common
         /// </summary>
         [JsonPropertyName("taxAmount")]
         public long? TaxAmount { get; set; }
-        
-        /// <summary>
-        /// Surcharge amount in smallest currency unit (optional)
-        /// </summary>
-        [JsonPropertyName("surchargeAmount")]
-        public long? SurchargeAmount { get; set; }
         
         /// <summary>
         /// Price currency (ISO 4217, required)

@@ -49,19 +49,19 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// Card network type for card acceptance. Only effective when paymentMethod.category is CARD; when not specified, system auto-detects.
         /// </summary>
         [JsonPropertyName("cardNetworkType")]
-        public CardNetworkType? CardNetworkType { get; set; }
+        public string? CardNetworkType { get; set; }
         
         /// <summary>
         /// Product description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get; set; }
+        public string Description { get; set; } = string.Empty;
         
         /// <summary>
         /// Terminal serial number
         /// </summary>
         [JsonPropertyName("terminalSn")]
-        public string? TerminalSn { get; set; }
+        public string TerminalSn { get; set; } = string.Empty;
         
         /// <summary>
         /// Additional data
@@ -94,7 +94,7 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         public PrintReceiptOption? PrintReceipt { get; set; }
 
         /// <summary>
-        /// Deprecated. Signature entry location. Optional values: ON_SCREEN (terminal screen signature), ON_RECEIPT (receipt signature), NONE (no signature).
+        /// Deprecated. Signature entry location. Optional values: ON_SCREEN (terminal screen signature), ON_RECEIPT (receipt signature).
         /// When omitted, the backend default configuration is used.
         /// </summary>
         [JsonPropertyName("signatureEntryLocation")]
@@ -105,5 +105,11 @@ namespace Sunbay.Nexus.Sdk.Models.Requests
         /// </summary>
         [JsonPropertyName("signatureConfig")]
         public SignatureConfig? SignatureConfig { get; set; }
+
+        /// <summary>
+        /// Tip configuration for on-screen tip collection. Optional.
+        /// </summary>
+        [JsonPropertyName("tipConfig")]
+        public TipConfig? TipConfig { get; set; }
     }
 }

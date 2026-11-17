@@ -31,13 +31,13 @@ namespace Sunbay.Nexus.Sdk.Models.Responses
         /// Transaction status
         /// </summary>
         [JsonPropertyName("transactionStatus")]
-        public TransactionStatus? TransactionStatus { get; set; }
+        public string? TransactionStatus { get; set; }
         
         /// <summary>
         /// Transaction type
         /// </summary>
         [JsonPropertyName("transactionType")]
-        public TransactionType? TransactionType { get; set; }
+        public string? TransactionType { get; set; }
         
         /// <summary>
         /// Transaction amount details
@@ -67,7 +67,7 @@ namespace Sunbay.Nexus.Sdk.Models.Responses
         /// Card network type
         /// </summary>
         [JsonPropertyName("cardNetworkType")]
-        public CardNetworkType? CardNetworkType { get; set; }
+        public string? CardNetworkType { get; set; }
         
         /// <summary>
         /// Payment method ID
@@ -115,13 +115,13 @@ namespace Sunbay.Nexus.Sdk.Models.Responses
         /// Entry mode
         /// </summary>
         [JsonPropertyName("entryMode")]
-        public EntryMode? EntryMode { get; set; }
+        public string? EntryMode { get; set; }
         
         /// <summary>
         /// Authentication method
         /// </summary>
         [JsonPropertyName("authenticationMethod")]
-        public AuthenticationMethod? AuthenticationMethod { get; set; }
+        public string? AuthenticationMethod { get; set; }
         
         /// <summary>
         /// Transaction result code
@@ -159,7 +159,7 @@ namespace Sunbay.Nexus.Sdk.Models.Responses
         /// Possible values: VOIDED/INCREMENTAL/REFUNDED/CAPTURE/PART_REFUNDED
         /// </summary>
         [JsonPropertyName("relatedTransactionStatus")]
-        public RelatedTransactionStatus? RelatedTransactionStatus { get; set; }
+        public string? RelatedTransactionStatus { get; set; }
         
         /// <summary>
         /// Transaction batch settlement status.
@@ -168,6 +168,6 @@ namespace Sunbay.Nexus.Sdk.Models.Responses
         /// C - Batch closed
         /// </summary>
         [JsonPropertyName("transactionBatchStatus")]
-        public TransactionBatchStatus? TransactionBatchStatus { get; set; }
+        public string? TransactionBatchStatus { get; set; }
     }
 }

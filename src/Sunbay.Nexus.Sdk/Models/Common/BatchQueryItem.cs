@@ -60,5 +60,45 @@ namespace Sunbay.Nexus.Sdk.Models.Common
         /// </summary>
         [JsonPropertyName("taxAmount")]
         public long? TaxAmount { get; set; }
+
+        /// <summary>Number of SALE transactions</summary>
+        [JsonPropertyName("saleCount")]
+        public int? SaleCount { get; set; }
+
+        /// <summary>Total amount of SALE transactions, using smallest currency unit (minor units)</summary>
+        [JsonPropertyName("saleAmount")]
+        public long? SaleAmount { get; set; }
+
+        /// <summary>Number of FORCED_AUTH transactions</summary>
+        [JsonPropertyName("forceAuthCount")]
+        public int? ForceAuthCount { get; set; }
+
+        /// <summary>Total amount of FORCED_AUTH transactions, using smallest currency unit (minor units)</summary>
+        [JsonPropertyName("forceAuthAmount")]
+        public long? ForceAuthAmount { get; set; }
+
+        /// <summary>Number of POST_AUTH transactions</summary>
+        [JsonPropertyName("postAuthCount")]
+        public int? PostAuthCount { get; set; }
+
+        /// <summary>Total amount of POST_AUTH transactions, using smallest currency unit (minor units)</summary>
+        [JsonPropertyName("postAuthAmount")]
+        public long? PostAuthAmount { get; set; }
+
+        /// <summary>Number of REFUND transactions</summary>
+        [JsonPropertyName("refundCount")]
+        public int? RefundCount { get; set; }
+
+        /// <summary>Total amount of REFUND transactions, using smallest currency unit (minor units)</summary>
+        [JsonPropertyName("refundAmount")]
+        public long? RefundAmount { get; set; }
+
+        /// <summary>Number of VOID transactions</summary>
+        [JsonPropertyName("voidCount")]
+        public int? VoidCount { get; set; }
+
+        /// <summary>Total amount of VOID transactions, using smallest currency unit (minor units)</summary>
+        [JsonPropertyName("voidAmount")]
+        public long? VoidAmount { get; set; }
     }
 }

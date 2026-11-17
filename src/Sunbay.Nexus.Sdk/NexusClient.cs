@@ -306,6 +306,32 @@ namespace Sunbay.Nexus.Sdk
                 request,
                 cancellationToken).ConfigureAwait(false);
         }
+
+        /// <summary>
+        /// Query a paginated list of transactions by time range or batch number (GET /v1/transaction/list).
+        /// </summary>
+        /// <param name="request">Transaction list query request</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        /// <returns>Transaction list query response</returns>
+        /// <exception cref="ArgumentNullException">Thrown when request is null</exception>
+        /// <exception cref="SunbayNetworkException">Thrown when network error occurs</exception>
+        /// <exception cref="SunbayBusinessException">Thrown when business error occurs</exception>
+        public async Task<TransactionListQueryResponse> TransactionListQueryAsync(
+            TransactionListQueryRequest request,
+            CancellationToken cancellationToken = default)
+        {
+#if NETSTANDARD2_0
+            if (request == null)
+                throw new ArgumentNullException(nameof(request));
+#else
+            ArgumentNullException.ThrowIfNull(request);
+#endif
+
+            return await _httpClient.GetAsync<TransactionListQueryRequest, TransactionListQueryResponse>(
+                ApiConstants.PathTransactionList,
+                request,
+                cancellationToken).ConfigureAwait(false);
+        }
         
         /// <summary>
         /// Batch close
@@ -515,12 +541,14 @@ namespace Sunbay.Nexus.Sdk
         /// Query terminals bound to a merchant. Uses token-based pagination (up to 100 per page);
         /// pass <see cref="MerchantTerminalsQueryRequest.NextToken"/> from the previous response to fetch the next page.
         /// </summary>
+        /// <remarks>Deprecated. Use <see cref="MerchantTerminalsQueryV2Async"/> instead.</remarks>
         /// <param name="request">Merchant terminals query request</param>
         /// <param name="cancellationToken">Cancellation token</param>
         /// <returns>Merchant terminals query response</returns>
         /// <exception cref="ArgumentNullException">Thrown when request is null</exception>
         /// <exception cref="SunbayNetworkException">Thrown when network error occurs</exception>
         /// <exception cref="SunbayBusinessException">Thrown when business error occurs</exception>
+        [Obsolete("MerchantTerminalsQueryAsync (v1) is deprecated. Use MerchantTerminalsQueryV2Async instead.")]
         public async Task<MerchantTerminalsQueryResponse> MerchantTerminalsQueryAsync(
             MerchantTerminalsQueryRequest request,
             CancellationToken cancellationToken = default)
@@ -534,6 +562,34 @@ namespace Sunbay.Nexus.Sdk
 
             return await _httpClient.GetAsync<MerchantTerminalsQueryRequest, MerchantTerminalsQueryResponse>(
                 ApiConstants.PathMerchantTerminalsQuery,
+                request,
+                cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Query terminals bound to a merchant using the v2 interface (GET /v2/merchant/terminal/query).
+        /// Supports token-based pagination with up to 200 terminals per page.
+        /// Unlike v1, the response does not echo back the merchantId field.
+        /// </summary>
+        /// <param name="request">Merchant terminals v2 query request</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        /// <returns>Merchant terminals v2 query response</returns>
+        /// <exception cref="ArgumentNullException">Thrown when request is null</exception>
+        /// <exception cref="SunbayNetworkException">Thrown when network error occurs</exception>
+        /// <exception cref="SunbayBusinessException">Thrown when business error occurs</exception>
+        public async Task<MerchantTerminalsQueryV2Response> MerchantTerminalsQueryV2Async(
+            MerchantTerminalsQueryV2Request request,
+            CancellationToken cancellationToken = default)
+        {
+#if NETSTANDARD2_0
+            if (request == null)
+                throw new ArgumentNullException(nameof(request));
+#else
+            ArgumentNullException.ThrowIfNull(request);
+#endif
+
+            return await _httpClient.GetAsync<MerchantTerminalsQueryV2Request, MerchantTerminalsQueryV2Response>(
+                ApiConstants.PathMerchantTerminalsQueryV2,
                 request,
                 cancellationToken).ConfigureAwait(false);
         }

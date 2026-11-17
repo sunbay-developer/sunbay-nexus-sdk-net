@@ -27,6 +27,18 @@ namespace Sunbay.Nexus.Sdk.Models.Common
         public long? SurchargeAmount { get; set; }
 
         /// <summary>
+        /// Tip amount in smallest currency unit (optional).
+        /// </summary>
+        [JsonPropertyName("tipAmount")]
+        public long? TipAmount { get; set; }
+
+        /// <summary>
+        /// Total amount in smallest currency unit (optional; used by checkout refund-style responses).
+        /// </summary>
+        [JsonPropertyName("totalAmount")]
+        public long? TotalAmount { get; set; }
+
+        /// <summary>
         /// Price currency (ISO 4217, required).
         /// </summary>
         [JsonPropertyName("priceCurrency")]
