@@ -20,12 +20,12 @@ Install-Package Sunbay.Nexus.Sdk
 
 ### .NET CLI
 ```bash
-dotnet add package Sunbay.Nexus.Sdk --version 1.1.1
+dotnet add package Sunbay.Nexus.Sdk --version 1.1.2
 ```
 
 ### PackageReference
 ```xml
-<PackageReference Include="Sunbay.Nexus.Sdk" Version="1.1.1" />
+<PackageReference Include="Sunbay.Nexus.Sdk" Version="1.1.2" />
 ```
 
 ## Quick Start
@@ -141,6 +141,7 @@ All methods are also exposed via the `INexusClient` interface, so you can inject
 
 - `TipConfig` now supports `useHostConfig` (default `false`). When `true`, platform tip configuration is fully used and other `TipConfig` fields are ignored.
 - `SaleRequest`, `AuthRequest`, and `RefundRequest` (refund without reference only) now support `signatureConfig`.
+- `SignatureConfig` now supports `allowSkip` (no default). When `useHostConfig` is `false`: `true` shows the Skip button on the terminal signature page, `false` hides it, `null` uses the terminal setting. Supported from Tapro v1.0.6; earlier versions ignore it.
 - `signatureEntryLocation` remains supported for compatibility, but is deprecated in favor of `signatureConfig`.
 - `BatchCloseRequest` now supports `printReceipt` with values: `TOTAL`, `DETAIL`, `BOTH`, `NONE`, `AUTO`.
 

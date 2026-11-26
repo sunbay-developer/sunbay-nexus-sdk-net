@@ -9,7 +9,7 @@ namespace Sunbay.Nexus.Sdk.Models.Common
     {
         /// <summary>
         /// Whether to use SUNBAY platform signature configuration. Default: true.
-        /// When true, entryLocation and threshold are ignored.
+        /// When true, entryLocation, threshold and allowSkip are ignored.
         /// </summary>
         [JsonPropertyName("useHostConfig")]
         public bool? UseHostConfig { get; set; } = true;
@@ -28,5 +28,13 @@ namespace Sunbay.Nexus.Sdk.Models.Common
         /// </summary>
         [JsonPropertyName("threshold")]
         public long? Threshold { get; set; }
+
+        /// <summary>
+        /// Whether the terminal signature page shows a Skip button. Only effective when useHostConfig is false.
+        /// true: show the Skip button; false: hide the Skip button; null: use the terminal setting.
+        /// There is no default value. Supported from Tapro v1.0.6; earlier versions ignore this field.
+        /// </summary>
+        [JsonPropertyName("allowSkip")]
+        public bool? AllowSkip { get; set; }
     }
 }
