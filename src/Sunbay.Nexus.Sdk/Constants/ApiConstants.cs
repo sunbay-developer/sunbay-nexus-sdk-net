@@ -46,6 +46,18 @@ namespace Sunbay.Nexus.Sdk.Constants
         /// <summary>Expire/close a checkout session</summary>
         public const string PathCheckoutExpireSession = CommonPrefix + "/checkout/expire-session";
 
+        /// <summary>Create checkout session v2</summary>
+        public const string PathCheckoutCreateSessionV2 = "/v2/checkout/session/create";
+
+        /// <summary>Query checkout session v2</summary>
+        public const string PathCheckoutQuerySessionV2 = "/v2/checkout/session/query";
+
+        /// <summary>Expire/close a checkout session v2</summary>
+        public const string PathCheckoutExpireSessionV2 = "/v2/checkout/session/expire";
+
+        /// <summary>Online refund v2</summary>
+        public const string PathCheckoutRefundV2 = "/v2/checkout/payment/refund";
+
         // Error Codes
         public const string ErrorCodeParameterError = "C17";
         public const string ErrorCodeNetworkError = "NETWORK_ERROR";

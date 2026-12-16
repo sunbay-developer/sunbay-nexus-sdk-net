@@ -135,6 +135,45 @@ Online (Hosted Payment Page) checkout:
 - `DirectPaymentAsync` - Direct payment without HPP session (e.g. Google Pay / Apple Pay)
 - `OnlineRefundAsync` - Refund a checkout transaction
 
+Online checkout v2 (coexists with the v1 methods above):
+- `CreateCheckoutSessionV2Async` - Create a checkout session (`POST /v2/checkout/session/create`)
+- `QueryCheckoutSessionV2Async` - Query a checkout session (`POST /v2/checkout/session/query`)
+- `ExpireCheckoutSessionV2Async` - Expire/close a checkout session (`POST /v2/checkout/session/expire`)
+- `OnlineRefundV2Async` - Refund a checkout transaction (`POST /v2/checkout/payment/refund`)
+
+```csharp
+var session = await client.CreateCheckoutSessionV2Async(new CreateCheckoutSessionV2Request
+{
+    AppId = "app_xxx",
+    MerchantId = "M123456",
+    ReferenceOrderId = "ORDER_20261201_001",
+    Description = "Order 001",
+    SessionType = "hosted_page", // hosted_page (default) / element / sdk
+    Amount = new CheckoutAmountV2 { OrderAmount = 1000, PriceCurrency = "USD" }
+});
+// hosted_page: redirect to session.CheckoutUrl; element/sdk: use session.CheckoutClientSecret
+
+var status = await client.QueryCheckoutSessionV2Async(new QueryCheckoutSessionV2Request
+{
+    AppId = "app_xxx", MerchantId = "M123456", SessionId = session.SessionId!
+});
+
+await client.ExpireCheckoutSessionV2Async(new ExpireCheckoutSessionV2Request
+{
+    AppId = "app_xxx", MerchantId = "M123456", SessionId = session.SessionId!
+});
+
+var refund = await client.OnlineRefundV2Async(new OnlineRefundV2Request
+{
+    AppId = "app_xxx",
+    MerchantId = "M123456",
+    TransactionRequestId = "REFUND_20261201_001",
+    OriginalTransactionId = "T123456",
+    Description = "Customer refund",
+    Amount = new CheckoutAmountV2 { OrderAmount = 1000, PriceCurrency = "USD" }
+});
+```
+
 All methods are also exposed via the `INexusClient` interface, so you can inject or mock the client in tests.
 
 ## Request Parameter Updates

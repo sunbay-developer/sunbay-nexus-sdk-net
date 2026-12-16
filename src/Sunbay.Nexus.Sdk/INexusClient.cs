@@ -76,5 +76,17 @@ namespace Sunbay.Nexus.Sdk
 
         /// <summary>Online refund for checkout transactions.</summary>
         Task<OnlineRefundResponse> OnlineRefundAsync(OnlineRefundRequest request, CancellationToken cancellationToken = default);
+
+        /// <summary>Create checkout session (v2).</summary>
+        Task<CreateCheckoutSessionV2Response> CreateCheckoutSessionV2Async(CreateCheckoutSessionV2Request request, CancellationToken cancellationToken = default);
+
+        /// <summary>Query checkout session (v2).</summary>
+        Task<QueryCheckoutSessionV2Response> QueryCheckoutSessionV2Async(QueryCheckoutSessionV2Request request, CancellationToken cancellationToken = default);
+
+        /// <summary>Expire/close a checkout session (v2).</summary>
+        Task<ExpireCheckoutSessionV2Response> ExpireCheckoutSessionV2Async(ExpireCheckoutSessionV2Request request, CancellationToken cancellationToken = default);
+
+        /// <summary>Online refund for checkout transactions (v2).</summary>
+        Task<OnlineRefundV2Response> OnlineRefundV2Async(OnlineRefundV2Request request, CancellationToken cancellationToken = default);
     }
 }

@@ -482,6 +482,98 @@ namespace Sunbay.Nexus.Sdk
                 request,
                 cancellationToken).ConfigureAwait(false);
         }
+
+        /// <summary>
+        /// Create checkout session (v2, <c>POST /v2/checkout/session/create</c>).
+        /// </summary>
+        /// <param name="request">Request</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        /// <returns>API response</returns>
+        public async Task<CreateCheckoutSessionV2Response> CreateCheckoutSessionV2Async(
+            CreateCheckoutSessionV2Request request,
+            CancellationToken cancellationToken = default)
+        {
+#if NETSTANDARD2_0
+            if (request == null)
+                throw new ArgumentNullException(nameof(request));
+#else
+            ArgumentNullException.ThrowIfNull(request);
+#endif
+
+            return await _httpClient.PostAsync<CreateCheckoutSessionV2Request, CreateCheckoutSessionV2Response>(
+                ApiConstants.PathCheckoutCreateSessionV2,
+                request,
+                cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Query checkout session (v2, <c>POST /v2/checkout/session/query</c>).
+        /// </summary>
+        /// <param name="request">Request</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        /// <returns>API response</returns>
+        public async Task<QueryCheckoutSessionV2Response> QueryCheckoutSessionV2Async(
+            QueryCheckoutSessionV2Request request,
+            CancellationToken cancellationToken = default)
+        {
+#if NETSTANDARD2_0
+            if (request == null)
+                throw new ArgumentNullException(nameof(request));
+#else
+            ArgumentNullException.ThrowIfNull(request);
+#endif
+
+            return await _httpClient.PostAsync<QueryCheckoutSessionV2Request, QueryCheckoutSessionV2Response>(
+                ApiConstants.PathCheckoutQuerySessionV2,
+                request,
+                cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Expire/close a checkout session (v2, <c>POST /v2/checkout/session/expire</c>).
+        /// </summary>
+        /// <param name="request">Request</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        /// <returns>API response</returns>
+        public async Task<ExpireCheckoutSessionV2Response> ExpireCheckoutSessionV2Async(
+            ExpireCheckoutSessionV2Request request,
+            CancellationToken cancellationToken = default)
+        {
+#if NETSTANDARD2_0
+            if (request == null)
+                throw new ArgumentNullException(nameof(request));
+#else
+            ArgumentNullException.ThrowIfNull(request);
+#endif
+
+            return await _httpClient.PostAsync<ExpireCheckoutSessionV2Request, ExpireCheckoutSessionV2Response>(
+                ApiConstants.PathCheckoutExpireSessionV2,
+                request,
+                cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Online refund for checkout transactions (v2, <c>POST /v2/checkout/payment/refund</c>).
+        /// </summary>
+        /// <param name="request">Request</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        /// <returns>API response</returns>
+        public async Task<OnlineRefundV2Response> OnlineRefundV2Async(
+            OnlineRefundV2Request request,
+            CancellationToken cancellationToken = default)
+        {
+#if NETSTANDARD2_0
+            if (request == null)
+                throw new ArgumentNullException(nameof(request));
+#else
+            ArgumentNullException.ThrowIfNull(request);
+#endif
+
+            return await _httpClient.PostAsync<OnlineRefundV2Request, OnlineRefundV2Response>(
+                ApiConstants.PathCheckoutRefundV2,
+                request,
+                cancellationToken).ConfigureAwait(false);
+        }
         
         /// <summary>
         /// Query closed (settled) batch records. Supports filtering by payment channel and time range.
